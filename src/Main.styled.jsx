@@ -2,53 +2,75 @@ import { createGlobalStyle } from "styled-components";
 
 const GlobalStyle = createGlobalStyle`
   *,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  background-color: #2D2950;
-}
+  html {
+    --color-bg: #2d2950;
+    --color-accent: #00f4aa;
+    --color-text: #fff;
+    --color-text-on-accent: #2d2950;
+    --radius-sm: 5px;
+    --radius-md: 10px;
 
-body {
-  width: 1100px;
-  margin: 0 auto;
-  font-family: 'Times New Roman', Times, serif;
-}
+    background-color: var(--color-bg);
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-ul,
-ol,
-li,
-blockquote {
-  margin: 0;
-  padding: 0;
-  color: #fff;
-}
+  body {
+    width: 1100px;
+    margin: 0 auto;
+    font-family: "Times New Roman", Times, serif;
+    color: var(--color-text);
+  }
 
-a {
-	color: inherit;
-	text-decoration: none;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  ul,
+  ol,
+  li,
+  blockquote {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+  }
 
-img {
-	width: 100%;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button {
-	font: inherit;
-	color: inherit;
-	background: none;
-	padding: 0;
-  text-transform: inherit;
-}
+  img {
+    width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    text-transform: inherit;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="search"] {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+
+  input::placeholder {
+    color: var(--color-text);
+  }
 `;
 
 export default GlobalStyle;

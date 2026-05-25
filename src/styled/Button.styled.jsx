@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+import { border, colors, radius } from "./theme";
 
 const size = {
 	s: {
@@ -26,12 +27,11 @@ const size = {
 	},
 };
 
-
 const StyledButton = styled.button`
-	background-color: ${({$backgroundColor = '#00f4aa'}) => $backgroundColor};
-	border: 1px solid #00f4aa;
-	border-radius: 5px;
-  color: ${({$color = '#2D2950'}) => $color};
+	background-color: ${({ $backgroundColor = colors.accent }) => $backgroundColor};
+	border: ${border.accent};
+	border-radius: ${radius.sm};
+	color: ${({ $color = colors.textOnAccent }) => $color};
 	${({ $size = "m" }) => size[$size]?.css || size.m.css}
 	cursor: pointer;
 `;

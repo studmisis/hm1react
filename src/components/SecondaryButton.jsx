@@ -1,9 +1,10 @@
+import { colors } from "../styled/theme";
 import Button from "./Button";
 
 export default function SecondaryButton({
 	children,
-	color = "#fff",
-	backgroundColor = "#2D2950",
+	color = colors.text,
+	backgroundColor = colors.bg,
 	...props
 }) {
 	return (

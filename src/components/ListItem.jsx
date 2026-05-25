@@ -17,7 +17,7 @@ const Line = styled.span`
 	word-break: break-word;
 `;
 
-const Box = styled.div`
+const Actions = styled.div`
 	display: flex;
 	gap: 5px;
 	flex-shrink: 0;
@@ -30,19 +30,21 @@ export default function ListItem({ el, i, onDelete, onEdit }) {
 			<Info>
 				<Line>
 					<strong>
-						{i + 1}. {el.lastName} {el.firstName}
+						{i + 1}. {el.name}
 					</strong>
 				</Line>
 				<Line>Тел.: {el.phone}</Line>
-				<Line>Дата рождения: {el.birthDate}</Line>
-				<Line>Адрес: {el.address}</Line>
+				<Line>Почта: {el.email}</Line>
+				<Line>Компания: {el.company?.name ?? "-"}</Line>
 			</Info>
-			<Box>
+			<Actions>
 				<SecondaryButton size={"s"} onClick={() => onEdit(el)}>
 					{common.button.edit}
 				</SecondaryButton>
-				<SecondaryButton size={"s"} onClick={()=> onDelete(el.id)}>{common.button.delete}</SecondaryButton>
-			</Box>
+				<SecondaryButton size={"s"} onClick={() => onDelete(el.id)}>
+					{common.button.delete}
+				</SecondaryButton>
+			</Actions>
 		</StyledListItem>
 	);
 }

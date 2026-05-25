@@ -1,46 +1,25 @@
-import styled from "styled-components";
 import Button from "./Button";
 import SecondaryButton from "./SecondaryButton";
 import { common } from "../locale";
+import { StyledForm, StyledInput } from "../styled/Form.styled";
 import { useState } from "react";
 
-const StyledForm = styled.form`
-	display: flex;
-	flex-direction: column;
-	gap: 5px;
-`;
-
-const StyledInput = styled.input`
-	background-color: #2d2950;
-	border: 1px solid #00f4aa;
-	border-radius: 5px;
-	color: #fff;
-
-	&::placeholder {
-		color: #fff;
-	}
-
-	&::-webkit-calendar-picker-indicator {
-		display: none;
-	}
-`;
+const PHONE_INVALID_CHARS = /[^\d\s+\-()xX]/g;
 
 const emptyValues = {
-	lastName: "",
-	firstName: "",
+	name: "",
 	phone: "",
-	birthDate: "",
-	address: "",
+	email: "",
+	companyName: "",
 };
 
 function valuesFromContact(contact) {
 	return contact
 		? {
-				lastName: contact.lastName ?? "",
-				firstName: contact.firstName ?? "",
+				name: contact.name ?? "",
 				phone: contact.phone ?? "",
-				birthDate: contact.birthDate ?? "",
-				address: contact.address ?? "",
+				email: contact.email ?? "",
+				companyName: contact.company?.name ?? "",
 			}
 		: emptyValues;
 }
@@ -52,18 +31,19 @@ export default function Form({ onClose, onSubmit, initialContact }) {
 
 	const handleChange = (e) => {
 		const { name, value } = e.target;
-		setValues({ ...values, [name]: value });
+		const next =
+			name === "phone" ? value.replace(PHONE_INVALID_CHARS, "") : value;
+		setValues({ ...values, [name]: next });
 	};
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
 
 		onSubmit({
-			lastName: values.lastName.trim(),
-			firstName: values.firstName.trim(),
+			name: values.name.trim(),
 			phone: values.phone.trim(),
-			birthDate: values.birthDate,
-			address: values.address.trim(),
+			email: values.email.trim(),
+			company: { name: values.companyName.trim() },
 		});
 		setValues(emptyValues);
 	};
@@ -72,42 +52,35 @@ export default function Form({ onClose, onSubmit, initialContact }) {
 		<StyledForm onSubmit={handleSubmit}>
 			<StyledInput
 				type="text"
-				placeholder="Введите фамилию"
-				onChange={handleChange}
-				name="lastName"
-				value={values.lastName}
-				required
-			/>
-			<StyledInput
-				type="text"
 				placeholder="Введите имя"
 				onChange={handleChange}
-				name="firstName"
-				value={values.firstName}
+				name="name"
+				value={values.name}
 				required
 			/>
 			<StyledInput
 				type="tel"
-				placeholder="Введите нормер телефона"
+				inputMode="tel"
+				placeholder="Введите номер телефона"
 				onChange={handleChange}
 				name="phone"
 				value={values.phone}
 				required
 			/>
 			<StyledInput
-				type="date"
-				placeholder="Введите дату рождения"
+				type="email"
+				placeholder="Введите email"
 				onChange={handleChange}
-				name="birthDate"
-				value={values.birthDate}
+				name="email"
+				value={values.email}
 				required
 			/>
 			<StyledInput
 				type="text"
-				placeholder="Введите адрес"
+				placeholder="Введите компанию"
 				onChange={handleChange}
-				name="address"
-				value={values.address}
+				name="companyName"
+				value={values.companyName}
 				required
 			/>
 			<Button style={{ margin: "20px 0 10px" }}>{common.button.ok}</Button>
